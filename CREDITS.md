@@ -20,6 +20,8 @@ All clips were trimmed and volume-matched for the quiz.
 | `10-wasp.mp3` | *Cotesia marginiventris* calling song | USDA ARS insect sound library, `cmargforrmankinjan202004mono.wav` | US government work |
 | `11-oil-sizzling.mp3` | Frying | BBC Sound Effects, 07027210 "Bacon frying" | BBC RemArc licence (as above) |
 | `12-mosquito.mp3` | Asian tiger mosquito in flight | USDA ARS insect sound library, `aedalbofemale5.wav` | US government work |
+| `14-warbler.mp3` | Common grasshopper warbler song | xeno-canto XC77176, Ingar Bringsvor | Creative Commons (non-commercial; see the recording page) |
+| `15-frogs.mp3` | Spring peeper chorus | xeno-canto XC893912, Brian Henderson | CC BY-NC-SA 4.0 |
 | `13-hawkmoth.mp3` | Death's-head hawkmoth squeaks | Bart Coppens, YouTube "Squeaky Death's-head Hawkmoths" | All rights reserved; used with credit for education |
 
 ## Photos (Wikimedia Commons)
@@ -38,6 +40,8 @@ All clips were trimmed and volume-matched for the quiz.
 | `img/radio.jpg` | Transistor radio set.JPG | Pramod Kumar T.K. | CC BY-SA 3.0 |
 | `img/wasp.jpg` | Cotesia Glomerata.jpg (a related species) | Lennart Tange | CC BY 3.0 |
 | `img/termite.jpg` | Macro Termite Soldier.jpg | Discott | CC BY-SA 3.0 |
+| `img/warbler.jpg` | Common grasshopper warbler (Locustella naevia) 01.jpg | Afsarnayakkan | CC BY-SA 4.0 |
+| `img/peeper.jpg` | Spring Peeper (Pseudacris crucifer) (6239872656).png | Dave Huth | CC BY 2.0 |
 | `img/duck.jpg` | Rubber duck in glass bowl crop.jpg | Nanda93 | Public domain |
 
 Photos were resized and white borders trimmed.

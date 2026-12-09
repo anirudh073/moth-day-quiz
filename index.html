@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who's Making That Noise?</title>
-<meta name="claude:search" content="A sound quiz for a school insect-day stall. The presenter plays thirteen mystery recordings, eight made by insects and five by look-alike animals, machines and objects, and the class picks from four answers that always include an insect. Checking an answer shows a photo of what really made the sound with a short fact, and a results screen sums up why insects make sounds. Clean white page with leafy green accents, a small play button and a photo reveal panel; like a nature-guide quiz.">
+<meta name="claude:search" content="A sound quiz for a school insect-day stall. The presenter plays fifteen mystery recordings, eight made by insects and seven by look-alike animals, machines and objects, and the class picks from four answers that always include an insect. Checking an answer shows a photo of what really made the sound with a short fact, and a results screen sums up why insects make sounds. Clean white page with leafy green accents, a small play button and a photo reveal panel; like a nature-guide quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -92,7 +92,7 @@ header h1{font-size:clamp(28px,3.6vw,42px);color:var(--g)}
 .panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .panel .tx{padding:16px 20px 18px}
 .verdict{display:inline-block;font-weight:800;font-size:15px;border-radius:999px;padding:4px 12px;margin-bottom:8px}
-.verdict.yes{background:var(--g);color:#fff}.verdict.no{background:var(--bad);color:#fff}
+.verdict.yes{background:#f4c430;color:#3d2e00}.verdict.no{background:#4f6d9a;color:#fff}
 .panel h3{font-size:clamp(26px,2.8vw,36px);margin-bottom:6px}
 .panel p{margin:0 0 6px}
 .you{font-weight:800}.you.ok{color:var(--g)}.you.no{color:var(--bad)}
@@ -111,7 +111,7 @@ header h1{font-size:clamp(28px,3.6vw,42px);color:var(--g)}
 .sub b{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card.not{border-color:#f3d6c7}
+.card.not{border-color:#d6e0ee}
 .card .th{aspect-ratio:3/2;background:#f4f7f2;position:relative}
 .card .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -119,8 +119,8 @@ header h1{font-size:clamp(28px,3.6vw,42px);color:var(--g)}
 .card .n{font-weight:800;color:var(--mute);font-size:14px;white-space:nowrap}
 .card h3{font-size:22px}
 .card p{margin:0;font-size:15px}
-.tag{background:var(--gl);color:var(--g);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.card.not .tag{background:var(--badl);color:var(--bad)}
+.tag{background:#fdf1c7;color:#6b5000;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.card.not .tag{background:#e3ebf6;color:#34507a}
 .guess{font-size:14px;color:var(--mute);font-weight:700}
 .mini{background:var(--gl);color:var(--g);border-radius:999px;min-height:40px;padding:0 14px;font-weight:800;font-size:14px;align-self:flex-start;margin-top:auto}
 .rnav{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
@@ -129,12 +129,12 @@ header h1{font-size:clamp(28px,3.6vw,42px);color:var(--g)}
 .foot{font-size:13px;color:var(--mute);margin-top:28px;border-top:2px solid var(--line);padding-top:12px}
 </style>
 <section id="reveal">
-  <h2 class="bigtitle">8 insects, 5 tricksters!</h2>
-  <p class="sub"><b id="score"></b> Insects make sounds for lots of reasons. Look at the green labels: why do you think they do it?</p>
+  <h2 class="bigtitle">8 insects, 7 tricksters!</h2>
+  <p class="sub"><b id="score"></b> Insects make sounds for lots of reasons. Look at the yellow labels: why do you think they do it?</p>
   <div class="grid" id="grid"></div>
   <div class="rnav"><button id="back">‹ Back to the quiz</button><button id="restart">Start again</button></div>
 </section>
-<p class="foot">Sounds: USDA Agricultural Research Service, Fowler-Finn Lab, US National Park Service, BBC Sound Effects (RemArc licence), Bart Coppens. Photos: Wikimedia Commons (credited with each photo).</p>
+<p class="foot">Sounds: USDA Agricultural Research Service, Fowler-Finn Lab, US National Park Service, BBC Sound Effects (RemArc licence), Bart Coppens, xeno-canto (Ingar Bringsvor, Brian Henderson). Photos: Wikimedia Commons (credited with each photo).</p>
 </div>
 
 <style>
@@ -160,7 +160,7 @@ dialog::backdrop{background:#1c2a1e66}
 <dialog id="setup">
   <div class="dh"><h2>The sounds</h2><button class="ghost" id="close">Done</button></div>
   <div class="db">
-    <p>All 13 clips are built into this page. To swap one, choose a file next to it, or drop several files on the box (matched by name, or by a 01–13 number at the start of the name). Your own files are saved in this browser only.</p>
+    <p>The clips are built into this page. To swap one, choose a file next to it, or drop several files on the box (matched by name, or by a 01–15 number at the start of the name). Your own files are saved in this browser only.</p>
     <div class="drop" id="drop">Drop replacement files here, or <label style="text-decoration:underline;cursor:pointer">choose files<input type="file" id="multi" accept="audio/*" multiple style="display:none"></label></div>
     <div id="slots"></div>
     <p class="keys">Keys: Space = play or stop · ← → = previous or next sound · 1–4 = pick an answer · A = check or hide the answer · R = results</p>
@@ -182,22 +182,25 @@ const S=[
  {k:['cmarg','cotesia','wasp'],ins:1,o:['A puppy','A frog','A squeaky toy'],ans:'An insect',name:'Tiny parasitic wasp',fact:'A wasp only a few millimetres long. The males fan their wings to sing to females.',why:'Find a mate',src:[['USDA sound library (WAV)','https://www.ars.usda.gov/ARSUserFiles/3559/cmargforrmankinjan202004mono.wav']]},
  {k:['oil','bacon','sizzl','fry','frying'],ins:0,o:['Wood burning in a fire','Oil sizzling in a pan','Rain on a roof'],ans:'Oil sizzling in a pan',name:'Oil sizzling',fact:'Hot oil makes tiny bubbles of water burst over and over. Thousands of tiny pops together make a crackly hiss, just like a colony of ants squeaking.',why:'Object',src:[['BBC Sound Effects: bacon frying','https://sound-effects.bbcrewind.co.uk/search?q=bacon%20frying']]},
  {k:['mosquito','aedalbo','aedes'],ins:1,o:['A train','An electric trimmer',''],ans:'An insect',name:'Asian tiger mosquito',fact:'Her wings beat hundreds of times a second, and that makes the whine. Male mosquitoes find females by listening for that exact note.',why:'Find a mate',src:[['USDA sound library (WAV)','https://www.ars.usda.gov/ARSUserFiles/3559/aedalbofemale5.wav']]},
- {k:['hawk','death','acherontia'],ins:1,o:['Rubber ducks','A mouse','A cycle brake squeaking'],ans:'An insect',name:"Death's-head hawkmoth",fact:'Sucks air in and squeezes it out through its mouth tube, while a tiny flap flutters, like a balloon squeaking when you let the air out.',why:'Scare predators',src:[['YouTube: squeaky death\'s-head hawkmoths (record the audio)','https://www.youtube.com/watch?v=FbesXhmGkms']]}
+ {k:['hawk','death','acherontia'],ins:1,o:['Rubber ducks','A mouse','A cycle brake squeaking'],ans:'An insect',name:"Death's-head hawkmoth",fact:'Sucks air in and squeezes it out through its mouth tube, while a tiny flap flutters, like a balloon squeaking when you let the air out.',why:'Scare predators',src:[['YouTube: squeaky death\'s-head hawkmoths (record the audio)','https://www.youtube.com/watch?v=FbesXhmGkms']]},
+ {k:['warbler','locustella','naevia','xc77176'],ins:0,o:['A sewing machine','A bird','A phone vibrating'],ans:'A bird',p:2,name:'Grasshopper warbler',fact:'Not an insect, but a small bird! Its song is a long, dry buzz that sounds so much like a grasshopper that the bird is named after one.',why:'Animal',src:[['xeno-canto XC77176 (Ingar Bringsvor)','https://xeno-canto.org/77176/download']]},
+ {k:['peeper','crucifer','frog','xc893912'],ins:0,o:['A bird','A cycle bell','A frog'],ans:'A frog',p:0,name:'Spring peeper frogs',fact:'Tiny frogs, about the size of your thumb. A pond full of them sounds like crickets. Frogs push air through their throat, a bit like we do, and puff up a balloon-like throat sac to make it louder.',why:'Animal',src:[['xeno-canto XC893912 (Brian Henderson)','https://xeno-canto.org/893912/download']]}
 ];
 const N=S.length;
-const F0=['01-termite','02-trimmer','03-treehopper','04-whale','05-stinkbug','06-squeaky-toy','07-japanese-beetle','08-fire-ants','09-radio-static','10-wasp','11-oil-sizzling','12-mosquito','13-hawkmoth'].map(f=>'sounds/'+f+'.mp3');
+const F0=['01-termite','02-trimmer','03-treehopper','04-whale','05-stinkbug','06-squeaky-toy','07-japanese-beetle','08-fire-ants','09-radio-static','10-wasp','11-oil-sizzling','12-mosquito','13-hawkmoth','14-warbler','15-frogs'].map(f=>'sounds/'+f+'.mp3');
 S.forEach((x,n)=>x.file=F0[n]);
-const I0=['termite','trimmer','treehopper','whale','stinkbug','duck','jbeetle','fireants','radio','wasp','oil','mosquito','hawkmoth'];
-const CR={termite:'Discott, CC BY-SA 3.0',trimmer:'Gmhofmann, public domain',treehopper:'Marshal Hedin, CC BY 2.0',whale:'Giles Laurent, CC BY-SA 4.0',stinkbug:'Rhododendrites, CC BY-SA 4.0',duck:'Nanda93, public domain',jbeetle:'Bruce Marlin, CC BY 3.0',fireants:'Insects Unlocked, CC0',radio:'Pramod Kumar T.K., CC BY-SA 3.0',wasp:'Lennart Tange, CC BY 3.0',oil:'PattayaPatrol, CC BY-SA 4.0',mosquito:'James Gathany / CDC, public domain',hawkmoth:'Didier Descouens, CC BY-SA 4.0'};
+const I0=['termite','trimmer','treehopper','whale','stinkbug','duck','jbeetle','fireants','radio','wasp','oil','mosquito','hawkmoth','warbler','peeper'];
+const CR={termite:'Discott, CC BY-SA 3.0',trimmer:'Gmhofmann, public domain',treehopper:'Marshal Hedin, CC BY 2.0',whale:'Giles Laurent, CC BY-SA 4.0',stinkbug:'Rhododendrites, CC BY-SA 4.0',duck:'Nanda93, public domain',jbeetle:'Bruce Marlin, CC BY 3.0',fireants:'Insects Unlocked, CC0',radio:'Pramod Kumar T.K., CC BY-SA 3.0',wasp:'Lennart Tange, CC BY 3.0',oil:'PattayaPatrol, CC BY-SA 4.0',mosquito:'James Gathany / CDC, public domain',hawkmoth:'Didier Descouens, CC BY-SA 4.0',warbler:'Afsarnayakkan, CC BY-SA 4.0',peeper:'Dave Huth, CC BY 2.0'};
 S.forEach((x,n)=>{x.img='img/'+I0[n]+'.jpg';x.credit=CR[I0[n]]});
 
-/* Question order: an insect-sounding object first, then a surprising insect, then mixed */
-const ORDER=[1,12,2,3,6,11,10,4,7,8,9,0,5];
+/* Where "An insect" sits in each question (0 = A ... 3 = D), by original entry */
+const P0=[3,0,1,3,1,0,0,0,2,1,3,2,3];
+S.forEach((x,n)=>{if(x.p===undefined)x.p=P0[n]});
+/* Question order: an insect-sounding object first, then a surprising insect, the bird early, the frogs later */
+const ORDER=[1,12,13,2,3,6,11,10,4,14,7,8,9,0,5];
 S.splice(0,N,...ORDER.map(n=>S[n]));
 const FILES=S.map(x=>x.file);
-/* "An insect" goes in a different place each time */
-const POS=[0,3,1,3,0,2,3,1,0,2,1,3,0];
-S.forEach((s,n)=>{let o=[...s.o];o.splice(POS[n%POS.length],0,'An insect');if(s.fx)o=[...s.fx];s.opts=o;s.right=o.indexOf(s.ans)});
+S.forEach(s=>{let o=[...s.o];o.splice(s.p,0,'An insect');if(s.fx)o=[...s.fx];s.opts=o;s.right=o.indexOf(s.ans)});
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -239,7 +242,7 @@ function play(n=i){
   stop();
   try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=256;srcNode=ctx.createMediaElementSource(audio);srcNode.connect(an);an.connect(ctx.destination)}ctx.resume()}catch(e){}
   audio.src=urls[n];audio.dataset.n=n;audio.loop=true;audio.currentTime=0;
-  audio.play().then(()=>{playing=true;if(n===i&&$('quiz').style.display!=='none'){$('icon').innerHTML='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';$('play').setAttribute('aria-label','Stop sound')}}).catch(()=>{$('hint').textContent='This sound would not play. Try a different file in "Change sounds".'});
+  audio.play().then(()=>{playing=true;if(n===i&&$('quiz').style.display!=='none'){$('icon').innerHTML='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';$('play').setAttribute('aria-label','Stop sound')}}).catch(()=>{$('hint').textContent='This sound has not been added yet, or would not play. You can add it in "Change sounds".'});
 }
 function go(n){stop();i=Math.max(0,Math.min(N-1,n));render();window.scrollTo({top:0})}
 function pick(j){if(shown[i]||S[i].opts[j]==='')return;guess[i]=guess[i]===j?-1:j;saveG();render()}

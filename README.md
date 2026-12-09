@@ -1,6 +1,6 @@
 # Who's Making That Noise? – Moth Day sound quiz
 
-A sound quiz for a school "Moth Day" stall. Students hear 13 mystery sounds: 8 made by insects and 5 by look-alike animals, machines and objects. For each sound they pick from four answers, one of which is always "An insect". Checking the answer shows a photo of what really made the sound with a short fact. A results screen at the end sums up why insects make sounds.
+A sound quiz for a school "Moth Day" stall. Students hear 15 mystery sounds: 8 made by insects and 7 by look-alike animals, machines and objects. For each sound they pick from four answers, one of which is always "An insect". Checking the answer shows a photo of what really made the sound with a short fact. A results screen at the end sums up why insects make sounds.
 
 ## Running it
 
@@ -28,8 +28,8 @@ The page loads its fonts from Google Fonts; without internet it falls back to sy
 
 ```
 index.html     the whole quiz: layout, styles, question data and logic
-sounds/        13 MP3 clips (trimmed to 4–11 s, volume-matched)
-img/           13 JPG photos shown when the answer is revealed
+sounds/        15 MP3 clips (trimmed to 4–11 s, volume-matched)
+img/           15 JPG photos shown when the answer is revealed
 CREDITS.md     source and licence of every sound and photo
 ```
 
@@ -46,5 +46,5 @@ All questions live in the `S` array near the top of the `<script>` in `index.htm
 Below the array:
 
 - `ORDER` sets the order questions are shown in (by their position in `S`).
-- `POS` sets where "An insect" is inserted in each question's options (0 = A … 3 = D).
+- `p` on an entry (or `P0` for the older entries) sets where "An insect" is inserted in its options (0 = A … 3 = D).
 - `F0` and `I0` list the sound and photo file for each entry in `S`.
